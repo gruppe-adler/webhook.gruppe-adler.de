@@ -15,4 +15,5 @@ COPY . .
 
 EXPOSE 80
 
-ENTRYPOINT [ "npm", "start" ]
+# run node directly, because npm reports an error when the container is stopped
+ENTRYPOINT [ "node", "index.mjs" ]
