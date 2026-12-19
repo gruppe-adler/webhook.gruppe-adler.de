@@ -1,4 +1,4 @@
-FROM node:15-alpine
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 
 WORKDIR /usr/src/app/
 
@@ -15,4 +15,5 @@ COPY . .
 
 EXPOSE 80
 
-ENTRYPOINT [ "npm", "start" ]
+# run node directly, because npm reports an error when the container is stopped
+ENTRYPOINT [ "node", "index.mjs" ]
