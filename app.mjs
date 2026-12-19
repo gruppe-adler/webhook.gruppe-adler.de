@@ -6,6 +6,14 @@ import { rateLimit } from 'express-rate-limit';
 
 const { json } = bodyParser;
 
+// subdomains are allowed as well, because the PTB and Canary clients
+// create webhook urls like https://canary.discord.com/api/webhooks/...
+const ALLOWED_HOSTS = ['discord.com', 'discordapp.com'];
+
+const isAllowedHost = hostname => ALLOWED_HOSTS.some(
+    host => hostname === host || hostname.endsWith(`.${host}`)
+);
+
 const app = express();
 
 app.set('trust proxy', 1);
@@ -33,6 +41,11 @@ app.post('/github', async (req, res) => {
         url = new URL(req.query.url);
     } catch (err) {
         res.status(400).json({ error: 'Query "url" should be a valid url.' });
+        return;
+    }
+
+    if (!isAllowedHost(url.hostname)) {
+        res.status(400).json({ error: 'Query "url" should be a Discord webhook url.' });
         return;
     }
 
