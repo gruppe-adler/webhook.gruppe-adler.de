@@ -2,6 +2,9 @@ FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee8
 
 WORKDIR /usr/src/app/
 
+# keeps Express from sending stack traces to clients
+ENV NODE_ENV=production
+
 # Install app dependencies
 # A wildcard is used to ensure both package.json AND package-lock.json are copied
 # where available (npm@5+)
