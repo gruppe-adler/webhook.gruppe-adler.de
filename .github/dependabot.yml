@@ -1,0 +1,37 @@
+version: 2
+
+updates:
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+    day: wednesday
+    time: "06:00"
+    timezone: Europe/Berlin
+  assignees:
+  - TheWillard
+
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: wednesday
+    time: "06:00"
+    timezone: Europe/Berlin
+  assignees:
+  - TheWillard
+
+- package-ecosystem: docker
+  directory: /
+  schedule:
+    interval: weekly
+    day: wednesday
+    time: "06:00"
+    timezone: Europe/Berlin
+  assignees:
+  - TheWillard
+  ignore:
+  # stay on LTS: major Node.js upgrades are done by hand, together with .nvmrc and package.json
+  - dependency-name: node
+    update-types:
+    - version-update:semver-major
